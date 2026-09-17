@@ -8,6 +8,15 @@ const props = defineProps({
 const formatPrice = (price) => {
   return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 };
+
+const includedFeatures = [
+  'Házi feladat segítség',
+  'Szóbeli kikérdezés',
+  'Játék és pihenő idő',
+  'Tanszer tárolás',
+  'Gyakorlás',
+  'Kiemelt figyelem',
+];
 </script>
 
 <template>
@@ -52,17 +61,8 @@ const formatPrice = (price) => {
             <span :class="['text-sm', plan.is_featured ? 'text-white/70' : 'text-gray-500']"> {{ plan.price_unit }}</span>
           </div>
           
-          <ul class="space-y-2 mb-6 text-sm">
-            <li v-for="(feature, fIndex) in plan.features" :key="fIndex" class="flex items-start gap-2">
-              <svg :class="['w-4 h-4 flex-shrink-0 mt-0.5', plan.is_featured ? 'text-secondary-300' : 'text-secondary-500']" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-              </svg>
-              <span :class="plan.is_featured ? 'text-white/90' : 'text-gray-600'">{{ feature }}</span>
-            </li>
-          </ul>
-          
-          <div :class="['text-center text-xs font-medium mb-4', plan.is_featured ? 'text-white/80' : 'text-primary-600']">
-            Testvérek: {{ plan.sibling_discount }}
+          <div v-if="plan.sibling_discount_price" :class="['text-center text-xs font-medium mb-4', plan.is_featured ? 'text-white/80' : 'text-primary-600']">
+            Testvérek: {{ formatPrice(plan.sibling_discount_price) }} Ft/fő kedvezmény
           </div>
           
           <a 
@@ -77,6 +77,19 @@ const formatPrice = (price) => {
             Érdeklődöm
           </a>
         </div>
+      </div>
+
+      <!-- Minden csomag tartalmazza -->
+      <div class="mt-10 bg-gray-50 rounded-3xl p-8 lg:p-10 border border-gray-100">
+        <h3 class="font-display font-bold text-xl text-dark mb-6 text-center">Minden csomag tartalmazza</h3>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3 max-w-3xl mx-auto">
+          <li v-for="(feature, fIndex) in includedFeatures" :key="fIndex" class="flex items-center gap-2 text-sm text-gray-600">
+            <svg class="w-4 h-4 flex-shrink-0 text-secondary-500" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span>{{ feature }}</span>
+          </li>
+        </ul>
       </div>
       
       <!-- CTA -->

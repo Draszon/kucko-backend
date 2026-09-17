@@ -2,9 +2,17 @@
 
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\AdminController;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [MainController::class, 'index']);
+
+// IDEIGLENES: futtasd le egyszer élesben a migrációkat, majd azonnal töröld ezt a route-ot!
+Route::get('/run-migrations-9f3a7c2b1e', function () {
+    Artisan::call('migrate', ['--force' => true]);
+
+    return '<pre>'.e(Artisan::output()).'</pre>';
+});
 
 Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified', 'throttle:60,1'])->group(function () {
     Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');

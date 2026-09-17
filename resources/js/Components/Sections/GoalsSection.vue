@@ -72,7 +72,44 @@ import Title from '../Title.vue';
           </div>
         </div>
 
-        <!-- Harmadik elem - Közösség -->
+        <!-- Harmadik elem - Tanulás és feltöltődés -->
+        <div class="relative lg:flex lg:items-center lg:gap-12 mb-16 lg:mb-24">
+          <!-- Kör jelölő -->
+          <div class="hidden lg:flex absolute left-1/2 -translate-x-1/2 w-12 h-12 bg-white border-4 border-primary-400 rounded-full items-center justify-center z-10">
+            <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          
+          <!-- Bal oldali tartalom -->
+          <div class="lg:w-1/2 lg:pr-16 lg:text-right mb-6 lg:mb-0">
+            <span class="inline-block bg-primary-100 text-primary-700 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
+              Tanulás és feltöltődés
+            </span>
+            <h3 class="font-display font-bold text-xl text-dark mb-3">Biztos alapok, örömteli délutánok</h3>
+            <p class="text-gray-600 leading-relaxed">
+              Segítünk az írásbeli házi feladatok elkészítésében, a szóbeli anyag megtanulásában és kikérdezésében, szükség esetén pedig tovább gyakoroljuk a tananyagot. A tanulás után jut idő pihenésre, társasjátékra, beszélgetésre és testmozgásra is.
+            </p>
+          </div>
+          
+          <!-- Jobb oldali kép -->
+          <div class="lg:w-1/2 lg:pl-16 relative">
+            <div class="relative rounded-2xl shadow-card w-full h-56 lg:h-64 overflow-hidden bg-gradient-to-br from-primary-400 via-secondary-400 to-accent-400 flex items-center justify-center">
+              <div class="absolute -top-8 -left-8 w-28 h-28 bg-white/15 rounded-full"></div>
+              <div class="absolute -bottom-10 -right-6 w-36 h-36 bg-white/10 rounded-full"></div>
+              <svg class="w-24 h-24 text-white relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div class="absolute -bottom-4 -right-4 w-14 h-14 bg-yellow-400 rounded-full flex items-center justify-center shadow-soft">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Negyedik elem - Közösség -->
         <div class="relative lg:flex lg:items-center lg:gap-12">
           <!-- Kör jelölő -->
           <div class="hidden lg:flex absolute left-1/2 -translate-x-1/2 w-12 h-12 bg-white border-4 border-accent-400 rounded-full items-center justify-center z-10">
@@ -81,19 +118,8 @@ import Title from '../Title.vue';
             </svg>
           </div>
           
-          <!-- Bal oldali tartalom -->
-          <div class="lg:w-1/2 lg:pr-16 lg:text-right mb-6 lg:mb-0">
-            <span class="inline-block bg-accent-100 text-accent-700 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-              Közösség és barátság
-            </span>
-            <h3 class="font-display font-bold text-xl text-dark mb-3">Több mint tanulás</h3>
-            <p class="text-gray-600 leading-relaxed">
-              Szabadtéri játékok, közös programok – a gyerekek nem csak tudással, hanem új barátságokkal is gazdagodnak. Figyelem és gondoskodás veszi körül őket.
-            </p>
-          </div>
-          
-          <!-- Jobb oldali - CTA kártya -->
-          <div class="lg:w-1/2 lg:pl-16">
+          <!-- Bal oldali - CTA kártya -->
+          <div class="lg:w-1/2 lg:pr-16 order-2 lg:order-1 mt-6 lg:mt-0">
             <div class="bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl p-8 text-white text-center">
               <p class="text-xl lg:text-2xl font-display font-semibold mb-4">
                 Mert együtt tényleg<br>könnyebb a tanulás!
@@ -105,6 +131,17 @@ import Title from '../Title.vue';
                 </svg>
               </a>
             </div>
+          </div>
+          
+          <!-- Jobb oldali tartalom -->
+          <div class="lg:w-1/2 lg:pl-16 order-1 lg:order-2">
+            <span class="inline-block bg-accent-100 text-accent-700 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
+              Közösség és barátság
+            </span>
+            <h3 class="font-display font-bold text-xl text-dark mb-3">Több mint tanulás</h3>
+            <p class="text-gray-600 leading-relaxed">
+              Szabadtéri játékok, közös programok – a gyerekek nem csak tudással, hanem új barátságokkal is gazdagodnak. Figyelem és gondoskodás veszi körül őket.
+            </p>
           </div>
         </div>
       </div>

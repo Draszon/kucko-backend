@@ -17,7 +17,7 @@ const defaultPlan = () => ({
   price: 0,
   price_unit: 'Ft/hó',
   features: [''],
-  sibling_discount: '3 000 Ft/fő kedvezmény',
+  sibling_discount_price: 3000,
   is_featured: false,
   sort_order: (props.plans?.length ?? 0) + 1,
   is_active: true,
@@ -34,7 +34,7 @@ const startEdit = (plan) => {
     price: plan.price,
     price_unit: plan.price_unit,
     features: features.length ? features : [''],
-    sibling_discount: plan.sibling_discount ?? '',
+    sibling_discount_price: plan.sibling_discount_price ?? '',
     is_featured: plan.is_featured,
     sort_order: plan.sort_order,
     is_active: plan.is_active,
@@ -128,9 +128,9 @@ const inputClass = (hasError) => [
         </div>
 
         <div>
-          <label class="text-sm font-medium text-gray-700">Testvér kedvezmény</label>
-          <input v-model="addForm.sibling_discount" type="text" maxlength="255" :class="inputClass(addForm.errors.sibling_discount)" />
-          <p v-if="addForm.errors.sibling_discount" class="text-red-600 text-xs mt-0.5">{{ addForm.errors.sibling_discount }}</p>
+          <label class="text-sm font-medium text-gray-700">Testvér kedvezmény (Ft/fő)</label>
+          <input v-model.number="addForm.sibling_discount_price" type="number" min="0" max="9999999" :class="inputClass(addForm.errors.sibling_discount_price)" />
+          <p v-if="addForm.errors.sibling_discount_price" class="text-red-600 text-xs mt-0.5">{{ addForm.errors.sibling_discount_price }}</p>
         </div>
 
         <div>
@@ -217,9 +217,9 @@ const inputClass = (hasError) => [
             </div>
 
             <div>
-              <label class="text-sm font-medium text-gray-700">Testvér kedvezmény</label>
-              <input v-model="editForms[plan.id].sibling_discount" type="text" maxlength="255" :class="inputClass(editForms[plan.id]?.errors?.sibling_discount)" />
-              <p v-if="editForms[plan.id]?.errors?.sibling_discount" class="text-red-600 text-xs mt-0.5">{{ editForms[plan.id].errors.sibling_discount }}</p>
+              <label class="text-sm font-medium text-gray-700">Testvér kedvezmény (Ft/fő)</label>
+              <input v-model.number="editForms[plan.id].sibling_discount_price" type="number" min="0" max="9999999" :class="inputClass(editForms[plan.id]?.errors?.sibling_discount_price)" />
+              <p v-if="editForms[plan.id]?.errors?.sibling_discount_price" class="text-red-600 text-xs mt-0.5">{{ editForms[plan.id].errors.sibling_discount_price }}</p>
             </div>
 
             <div>

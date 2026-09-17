@@ -23,15 +23,15 @@ const icons = {
       <div class="grid lg:grid-cols-2 gap-12 items-center">
         <!-- Tartalom -->
         <div class="space-y-6">
-          <div v-for="(block, idx) in blocks" :key="block.id" class="flex gap-4 items-start">
-            <div :class="`w-12 h-12 bg-${iconColors[idx % iconColors.length]}-100 rounded-xl flex items-center justify-center flex-shrink-0`">
-              <svg :class="`w-6 h-6 text-${iconColors[idx % iconColors.length]}-600`" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="icons[block.icon_type] || icons.clock" />
+          <div v-if="blocks && blocks.length" class="flex gap-4 items-start">
+            <div :class="`w-12 h-12 bg-${iconColors[0]}-100 rounded-xl flex items-center justify-center flex-shrink-0`">
+              <svg :class="`w-6 h-6 text-${iconColors[0]}-600`" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="icons[blocks[0].icon_type] || icons.clock" />
               </svg>
             </div>
             <div>
-              <h3 class="font-display font-semibold text-lg text-dark mb-2">{{ block.title }}</h3>
-              <p class="text-gray-600 leading-relaxed">{{ block.description }}</p>
+              <h3 class="font-display font-semibold text-lg text-dark mb-2">{{ blocks[0].title }}</h3>
+              <p class="text-gray-600 leading-relaxed">{{ blocks[0].description }}</p>
             </div>
           </div>
         </div>

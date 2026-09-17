@@ -11,8 +11,8 @@ class PricingPlan extends Model
         'subtitle',
         'price',
         'price_unit',
+        'sibling_discount_price',
         'features',
-        'sibling_discount',
         'is_featured',
         'sort_order',
         'is_active',
@@ -20,6 +20,7 @@ class PricingPlan extends Model
 
     protected $casts = [
         'price' => 'integer',
+        'sibling_discount_price' => 'integer',
         'features' => 'array',
         'is_featured' => 'boolean',
         'is_active' => 'boolean',
